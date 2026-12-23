@@ -8,7 +8,7 @@ All ICLR 2027 workshops in one list, grouped by paper submission deadline (AoE),
 
 ## Add or fix a workshop
 
-Know a workshop that is missing, or a deadline that changed? Open an issue or a pull request that edits the `W` list in `index.html`.
+Know a workshop that is missing, or a deadline that changed? See [CONTRIBUTING.md](CONTRIBUTING.md), or open an issue.
 
 Source index: [OpenReview](https://openreview.net/group?id=ICLR.cc/2027/Workshop)
 
