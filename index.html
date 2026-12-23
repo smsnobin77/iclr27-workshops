@@ -6,110 +6,237 @@
 <title>ICLR 2027 Workshop Radar</title>
 <meta name="description" content="ICLR 2027 workshops and submission deadlines, compiled by Nobin Sarwar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#fff;--ink:#111418;--mute:#5d6470;--line:#e1e4ea;--soft:#f5f6f8;--blue:#1d4ed8;--green:#15803d}
+:root{color-scheme:light;--bg:#fff;--ink:#0f1a2b;--mute:#5b6676;--line:#e2e6ec;--blue:#1d4ed8;--green:#15803d;--navy:#0d2a4a;--panel:rgba(255,255,255,.72);--pline:rgba(13,42,74,.14)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-main{max-width:1240px;margin:0 auto;padding:40px 16px 56px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
-.kick{color:var(--mute);font-size:14px}
-.share{display:flex;gap:8px;align-items:center;font-size:14px}.sk{color:var(--mute)}
-.share a{color:var(--blue);text-decoration:none;font-weight:500;padding:6px 10px;border:1px solid var(--line);border-radius:8px}
-.share a:hover{border-color:var(--blue)}
-.tagline{margin:0 0 14px;color:var(--mute)}.tagline a,.contrib a,.hire a{color:var(--blue);font-weight:500}
-.credit{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:0 0 8px}
-.credit b{color:var(--ink);font-weight:600}
-.me{display:flex;gap:6px}.me a{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;border:1px solid var(--line);color:var(--ink)}
-.me a:hover{border-color:var(--blue);color:var(--blue)}.me svg{width:15px;height:15px;fill:currentColor}
-.hire{font-size:14px;color:var(--mute);margin:0 0 20px}.hire b{color:var(--ink)}
-.contrib{margin:8px 0 0}
-footer .credit{margin-bottom:4px}
-h1{font-size:clamp(32px,5vw,46px);line-height:1.05;margin:0 0 10px;font-weight:700;letter-spacing:-.02em}
-.intro{color:var(--mute);margin:0 0 24px;max-width:68ch}
-.bar{position:sticky;top:0;z-index:2;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:8px}
-input{width:100%;max-width:520px;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+a{color:var(--blue)}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#5aa3dc 0%,#8cc3ea 42%,#cfe7f7 78%,#e9f4fb 100%);padding:18px 0 0;color:var(--navy)}
+.hero .wrap{position:relative;z-index:1}
+.city{position:absolute;left:0;right:0;bottom:0;width:100%;height:240px;z-index:0;pointer-events:none}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#123a63}
+.tools{display:flex;gap:12px;align-items:center}
+.tools a{color:#0b2f55;text-decoration:none;border-bottom:1.5px solid #0b2f5566}
+.tools a:hover{border-color:#0b2f55}
+.intro{text-align:center;margin:30px 0 22px}
+h1{font-size:clamp(34px,6vw,54px);line-height:1.04;margin:0 0 10px;font-weight:800;letter-spacing:-.025em;color:#081d36;text-shadow:0 1px 0 #ffffff55}
+.tagline{margin:0;color:#173b60;font-size:16px}
+.tagline a{color:#081d36;font-weight:600;text-decoration:none;border-bottom:1.5px solid #081d3655}
+.tagline a:hover{border-color:#081d36}
+
+.board{background:rgba(255,255,255,.84);border:1px solid var(--pline);border-radius:12px;overflow:hidden;backdrop-filter:blur(8px);box-shadow:0 10px 30px rgba(13,42,74,.12)}
+.bhead,.brow,.btotal{display:grid;grid-template-columns:150px minmax(0,1fr) 140px 70px;gap:12px;align-items:center;padding:10px 16px}
+.bhead{font:600 11.5px "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#4d6178;border-bottom:1px solid var(--pline)}
+.brow{width:100%;border:0;border-bottom:1px solid var(--pline);background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.brow:hover,.brow[aria-pressed=true]{background:rgba(90,163,220,.12)}
+.brow[aria-pressed=true]{box-shadow:inset 3px 0 0 var(--green)}
+.brow b{font-weight:600}
+.brow small{display:block;color:var(--mute);font-size:13px}
+.flaps{display:flex;gap:3px}
+.flap{display:grid;place-items:center;min-width:22px;height:26px;padding:0 4px;border-radius:4px;background:#0c1a2b;color:#7ee2a8;font:600 14px "JetBrains Mono",monospace}
+.st{font:600 13px "JetBrains Mono",monospace;letter-spacing:.06em;color:var(--green)}
+.st.closed{color:#b42318}.st.tba{color:var(--mute)}
+.n{text-align:right;font:600 17px "JetBrains Mono",monospace}
+.btotal{font-weight:600;grid-template-columns:150px minmax(0,1fr) 70px}
+.btotal span:first-child{grid-column:2}
+
+.credit{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;width:fit-content;max-width:100%;margin:20px auto 8px;padding:5px 6px 5px 16px;border-radius:999px;background:var(--panel);border:1px solid var(--pline);backdrop-filter:blur(6px);font-size:14px;color:#33465c}
+.credit b{color:#081d36;font-weight:600}
+.me{display:flex;gap:6px}
+.me a{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;border:1px solid var(--pline);background:#fff;color:#081d36}
+.me a:hover{border-color:var(--blue);color:var(--blue)}
+.me svg{width:15px;height:15px;fill:currentColor}
+.hire{width:fit-content;max-width:100%;margin:8px auto 0;padding:6px 14px;border-radius:14px;background:var(--panel);border:1px solid var(--pline);backdrop-filter:blur(6px);text-align:center;font-size:13.5px;color:#33465c;text-wrap:balance}
+.hire b{color:#081d36}
+.hire a{color:#081d36;font-weight:600;text-decoration:none;border-bottom:1px solid var(--blue)}
+.spacer{height:150px}
+
+/* bar */
+.bar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:14px 0 12px}
+input{width:100%;font:inherit;font-size:16px;padding:11px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
 input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px #1d4ed822}
-.count{font-size:14px;color:var(--mute);margin-top:8px}
-.count b{color:var(--ink)}
-section{margin-top:32px}
-.tag{font-size:13px;font-weight:600;color:var(--green);margin:0}
-h2{font-size:26px;margin:2px 0 4px;line-height:1.15}
-.n{color:var(--mute);font-size:14px;margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.chip{font:inherit;font-size:14px;padding:6px 12px;min-height:34px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);cursor:pointer}
+.chip:hover{border-color:#9aa8bb}
+.chip[aria-pressed=true]{background:#e8f1fd;border-color:var(--blue);color:var(--blue);font-weight:600}
+.count{margin-left:auto;color:var(--mute);font-size:14px}
+
+/* list */
+section{padding-top:28px}
+.gh{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:14px}
+.gh h2{margin:0;font-size:24px;font-weight:700}
+.gh .d{color:var(--green);font-weight:600;font-size:14px}
+.gh .c{margin-left:auto;color:var(--mute);font-size:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
-a.ws{display:flex;flex-direction:column;gap:8px;padding:16px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:inherit;text-decoration:none;transition:border-color .15s,box-shadow .15s}
-a.ws:hover,a.ws:focus-visible{border-color:var(--blue);box-shadow:0 4px 14px #1d4ed814;outline:none}
+a.ws{display:flex;flex-direction:column;gap:6px;padding:16px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:inherit;text-decoration:none;transition:border-color .15s,box-shadow .15s,transform .15s}
+a.ws:hover,a.ws:focus-visible{border-color:var(--blue);box-shadow:0 8px 22px rgba(29,78,216,.10);transform:translateY(-2px);outline:none}
 .ab{font-weight:700;font-size:17px;line-height:1.25}
-.ti{font-size:15px;color:#333a45;line-height:1.4}
-.ft{margin-top:auto;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;padding-top:6px}
+.ti{font-size:14.5px;color:#3a4657;line-height:1.4}
+.ft{margin-top:auto;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;padding-top:8px}
 .dl{color:var(--green);font-weight:600}
 .dl.tba{color:var(--mute);font-weight:500}
 .open{color:var(--blue);font-weight:500}
-.none{color:var(--mute);padding:24px 0}
-footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);font-size:13px}
-footer a{color:var(--blue)}
-@media(prefers-reduced-motion:reduce){a.ws{transition:none}}
+.none{color:var(--mute);padding:28px 0;text-align:center}
+
+footer{margin-top:48px;padding:8px 16px 40px;border-top:1px solid var(--line);text-align:center}
+footer .credit{background:none;border:0;backdrop-filter:none;color:var(--mute);margin-top:24px}
+footer .credit b{color:var(--ink)}
+footer .me a{border-color:transparent}
+.contrib{margin:10px 0 0;color:var(--mute);font-size:14px}
+
+@media(max-width:640px){
+ .bhead{display:none}
+ .brow{grid-template-columns:auto minmax(0,1fr) auto;row-gap:2px}
+ .brow .st{grid-column:2;grid-row:2;font-size:12px}
+ .brow .n{grid-column:3;grid-row:1/3}
+ .btotal{grid-template-columns:minmax(0,1fr) auto}.btotal span:first-child{grid-column:1}
+ .city{height:170px}.spacer{height:110px}
+}
+@media(prefers-reduced-motion:reduce){a.ws{transition:none}a.ws:hover{transform:none}}
 </style>
 </head>
 <body>
-<main>
-<div class="top"><span class="kick">Directory · checked Dec 23, 2026</span><span class="share"><span class="sk">Share</span><a href="https://x.com/intent/post?text=ICLR%202027%20workshops%20and%20submission%20deadlines%3A%2022%20in%20one%20list.&url=https%3A%2F%2Fsmsnobin77.github.io%2Ficlr27-workshops%2F" target="_blank" rel="noopener">X ↗</a><a href="https://www.linkedin.com/feed/?shareActive=true&text=ICLR%202027%20workshops%20in%20one%20place%3A%2022%20workshops%20with%20submission%20deadlines.%0A%0ASearch%20by%20name%2C%20see%20what%20is%20due%20first%2C%20and%20open%20each%20workshop%20site.%20The%20list%20is%20open%20source%2C%20so%20you%20can%20add%20a%20missing%20workshop%20on%20GitHub.%0A%0Ahttps%3A//smsnobin77.github.io/iclr27-workshops/" target="_blank" rel="noopener">LinkedIn ↗</a></span></div>
-<h1>ICLR 2027 Workshop Radar</h1>
-<p class="tagline">Missing one? <a href="https://github.com/smsnobin77/iclr27-workshops" target="_blank" rel="noopener">Add it ↗</a> · <a href="https://github.com/smsnobin77/iclr27-workshops" target="_blank" rel="noopener">⭐ Star on GitHub</a></p>
-<div class="credit"><span>Compiled by <b>Nobin Sarwar</b></span><nav class="me" aria-label="Nobin Sarwar online"><a href="https://smsnobin77.github.io/" target="_blank" rel="noopener" title="Website" aria-label="Website"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3a15.7 15.7 0 0 0-1.4-3.9A8 8 0 0 1 18.9 8ZM12 4.1c.8 1.1 1.5 2.4 1.9 3.9h-3.8c.4-1.5 1.1-2.8 1.9-3.9ZM4.3 14a8 8 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4H4.3Zm.8 2h3a15.7 15.7 0 0 0 1.4 3.9A8 8 0 0 1 5.1 16Zm3-8h-3a8 8 0 0 1 4.4-3.9C8 5.3 7.6 6.6 8.1 8ZM12 19.9c-.8-1.1-1.5-2.4-1.9-3.9h3.8c-.4 1.5-1.1 2.8-1.9 3.9ZM14.3 14H9.7a14.6 14.6 0 0 1 0-4h4.6a14.6 14.6 0 0 1 0 4Zm.2 5.9c.6-1.2 1.1-2.5 1.4-3.9h3a8 8 0 0 1-4.4 3.9ZM16.3 14a16.5 16.5 0 0 0 0-4h3.4a8 8 0 0 1 0 4h-3.4Z"/></svg></a><a href="https://github.com/smsnobin77" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a><a href="https://x.com/smsnobin77" target="_blank" rel="noopener" title="X (@smsnobin77)" aria-label="X (@smsnobin77)"><svg viewBox="0 0 24 24"><path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.8 3h6.4l4.4 5.9L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a><a href="https://www.linkedin.com/in/smsnobin77" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.1c.5-.95 1.8-1.95 3.7-1.95 4 0 4.7 2.6 4.7 6v5.45h-4v-4.8c0-1.15 0-2.6-1.6-2.6s-1.85 1.25-1.85 2.5v4.9h-4v-11Z"/></svg></a><a href="https://scholar.google.com/citations?user=7gRgh7QAAAAJ" target="_blank" rel="noopener" title="Google Scholar" aria-label="Google Scholar"><svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3Zm-6 10.2V17c0 1.7 2.7 4 6 4s6-2.3 6-4v-3.8l-6 3.3-6-3.3Z"/></svg></a></nav></div>
-<p class="hire">🔎 Open to <b>Summer 2027</b> internships (NLP / CV / ML). <a href="mailto:smsarwar96@gmail.com">Contact</a> · <a href="https://smsnobin77.github.io/" target="_blank" rel="noopener">Website ↗</a></p>
-<p class="intro">22 workshops in San Francisco, grouped by paper submission deadline (AoE). Click a box to open the workshop website.</p>
-<div class="bar">
-<input id="q" type="search" placeholder="Search by abbreviation or title" aria-label="Search by abbreviation or title" autocomplete="off">
-<div class="count" id="c"></div>
+<header class="hero">
+<svg class="city" viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+ <defs>
+  <linearGradient id="wa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f9cc4"/><stop offset="1" stop-color="#2d7aa6"/></linearGradient>
+  <linearGradient id="hl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb8c9"/><stop offset="1" stop-color="#b9ccd8"/></linearGradient>
+ </defs>
+ <path d="M0 150 Q60 118 120 132 T250 122 Q320 104 380 128 L380 170 L0 170Z" fill="url(#hl)" opacity=".75"/>
+ <path d="M820 150 Q900 128 980 138 T1200 130 L1200 170 L820 170Z" fill="url(#hl)" opacity=".7"/>
+ <g fill="#c7d6e1" opacity=".95">
+  <rect x="210" y="128" width="10" height="40"/><rect x="225" y="120" width="14" height="48"/><rect x="243" y="132" width="12" height="36"/>
+  <rect x="850" y="132" width="16" height="36"/><rect x="870" y="126" width="12" height="42"/><rect x="886" y="136" width="20" height="32"/><rect x="910" y="130" width="14" height="38"/>
+ </g>
+ <g fill="#8fa7b9">
+  <rect x="268" y="96" width="16" height="72"/><rect x="288" y="112" width="20" height="56"/><rect x="312" y="104" width="14" height="64"/>
+  <rect x="330" y="118" width="22" height="50"/><rect x="356" y="90" width="18" height="78"/><rect x="378" y="108" width="24" height="60"/>
+  <rect x="406" y="82" width="20" height="86"/><rect x="430" y="100" width="18" height="68"/><rect x="452" y="74" width="22" height="94"/>
+  <path d="M484 168 L494 40 L504 168Z"/><rect x="510" y="92" width="18" height="76"/><rect x="532" y="70" width="24" height="98"/>
+  <rect x="560" y="98" width="20" height="70"/><rect x="584" y="86" width="16" height="82"/><rect x="604" y="110" width="26" height="58"/>
+  <rect x="634" y="100" width="18" height="68"/><rect x="656" y="118" width="22" height="50"/><rect x="682" y="108" width="16" height="60"/>
+  <rect x="702" y="124" width="24" height="44"/><rect x="730" y="116" width="18" height="52"/><rect x="752" y="130" width="22" height="38"/>
+ </g>
+ <g stroke="#8fa7b9" stroke-width="2"><line x1="150" y1="134" x2="150" y2="86"/><line x1="142" y1="100" x2="158" y2="100"/><line x1="144" y1="112" x2="156" y2="112"/></g>
+ <rect x="0" y="166" width="1200" height="74" fill="url(#wa)"/>
+ <g fill="#ffffff" opacity=".18"><rect x="80" y="196" width="140" height="2" rx="1"/><rect x="520" y="214" width="200" height="2" rx="1"/><rect x="960" y="202" width="120" height="2" rx="1"/></g>
+ <g fill="none" stroke="#e8eef3" stroke-width="2.2">
+  <path d="M-20 186 Q120 150 250 118"/><path d="M250 118 Q480 204 720 104"/><path d="M720 104 Q980 186 1230 150"/>
+ </g>
+ <g stroke="#e8eef3" stroke-width="1" opacity=".85">
+  <line x1="290" y1="138" x2="290" y2="180"/><line x1="330" y1="152" x2="330" y2="180"/><line x1="370" y1="163" x2="370" y2="180"/><line x1="410" y1="170" x2="410" y2="180"/>
+  <line x1="530" y1="172" x2="530" y2="180"/><line x1="570" y1="168" x2="570" y2="180"/><line x1="610" y1="158" x2="610" y2="180"/><line x1="650" y1="143" x2="650" y2="180"/><line x1="690" y1="122" x2="690" y2="180"/>
+  <line x1="770" y1="128" x2="770" y2="180"/><line x1="830" y1="148" x2="830" y2="180"/><line x1="890" y1="161" x2="890" y2="180"/><line x1="950" y1="169" x2="950" y2="180"/>
+  <line x1="200" y1="135" x2="200" y2="180"/><line x1="150" y1="150" x2="150" y2="180"/>
+ </g>
+ <g fill="#f3f6f9"><rect x="243" y="110" width="14" height="96"/><rect x="713" y="96" width="14" height="110"/></g>
+ <g fill="#c9d4de"><rect x="246" y="126" width="8" height="3"/><rect x="246" y="146" width="8" height="3"/><rect x="246" y="166" width="8" height="3"/><rect x="716" y="114" width="8" height="3"/><rect x="716" y="136" width="8" height="3"/><rect x="716" y="160" width="8" height="3"/></g>
+ <rect x="-10" y="180" width="1220" height="7" fill="#dfe6ec"/>
+ <rect x="-10" y="187" width="1220" height="3" fill="#a9b8c4"/>
+ <g fill="#2a6f98" opacity=".55"><rect x="238" y="206" width="24" height="8"/><rect x="708" y="206" width="24" height="8"/></g>
+</svg>
+<div class="wrap">
+ <div class="topline"><span>ICLR 2027 · San Francisco</span><div class="tools"><span>Share</span><a id="share" href="#" target="_blank" rel="noopener">X ↗</a><a id="share-li" href="#" target="_blank" rel="noopener">LinkedIn ↗</a></div></div>
+ <div class="intro">
+  <h1>ICLR 2027 Workshop Radar</h1>
+  <p class="tagline">Missing one? <a href="https://github.com/smsnobin77/iclr27-workshops" target="_blank" rel="noopener">Add it ↗</a> · <a href="https://github.com/smsnobin77/iclr27-workshops" target="_blank" rel="noopener">⭐ Star on GitHub</a></p>
+ </div>
+ <div class="board" aria-label="Submission deadlines">
+  <div class="bhead" aria-hidden="true"><span>Deadline</span><span>Workshops</span><span>Status (AoE)</span><span style="text-align:right">Count</span></div>
+  <div id="rows"></div>
+  <div class="btotal"><span>All workshops</span><span class="n" id="total"></span></div>
+ </div>
+ <div class="credit"><span>Compiled by <b>Nobin Sarwar</b></span><nav class="me" aria-label="Nobin Sarwar online"><a href="https://smsnobin77.github.io/" target="_blank" rel="noopener" title="Website" aria-label="Website"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3a15.7 15.7 0 0 0-1.4-3.9A8 8 0 0 1 18.9 8ZM12 4.1c.8 1.1 1.5 2.4 1.9 3.9h-3.8c.4-1.5 1.1-2.8 1.9-3.9ZM4.3 14a8 8 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4H4.3Zm.8 2h3a15.7 15.7 0 0 0 1.4 3.9A8 8 0 0 1 5.1 16Zm3-8h-3a8 8 0 0 1 4.4-3.9C8 5.3 7.6 6.6 8.1 8ZM12 19.9c-.8-1.1-1.5-2.4-1.9-3.9h3.8c-.4 1.5-1.1 2.8-1.9 3.9ZM14.3 14H9.7a14.6 14.6 0 0 1 0-4h4.6a14.6 14.6 0 0 1 0 4Zm.2 5.9c.6-1.2 1.1-2.5 1.4-3.9h3a8 8 0 0 1-4.4 3.9ZM16.3 14a16.5 16.5 0 0 0 0-4h3.4a8 8 0 0 1 0 4h-3.4Z"/></svg></a><a href="https://github.com/smsnobin77" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a><a href="https://x.com/smsnobin77" target="_blank" rel="noopener" title="X (@smsnobin77)" aria-label="X (@smsnobin77)"><svg viewBox="0 0 24 24"><path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.8 3h6.4l4.4 5.9L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a><a href="https://www.linkedin.com/in/smsnobin77" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.1c.5-.95 1.8-1.95 3.7-1.95 4 0 4.7 2.6 4.7 6v5.45h-4v-4.8c0-1.15 0-2.6-1.6-2.6s-1.85 1.25-1.85 2.5v4.9h-4v-11Z"/></svg></a><a href="https://scholar.google.com/citations?user=7gRgh7QAAAAJ" target="_blank" rel="noopener" title="Google Scholar" aria-label="Google Scholar"><svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3Zm-6 10.2V17c0 1.7 2.7 4 6 4s6-2.3 6-4v-3.8l-6 3.3-6-3.3Z"/></svg></a></nav></div>
+ <p class="hire">🔎 Open to <b>Summer 2027</b> internships (NLP / CV / ML). <a href="mailto:smsarwar96@gmail.com">Contact</a> · <a href="https://smsnobin77.github.io/" target="_blank" rel="noopener">Website ↗</a></p>
+ <div class="spacer"></div>
 </div>
-<div id="list"></div>
-<footer><div class="credit"><span>Compiled by <b>Nobin Sarwar</b></span><nav class="me" aria-label="Nobin Sarwar online"><a href="https://smsnobin77.github.io/" target="_blank" rel="noopener" title="Website" aria-label="Website"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3a15.7 15.7 0 0 0-1.4-3.9A8 8 0 0 1 18.9 8ZM12 4.1c.8 1.1 1.5 2.4 1.9 3.9h-3.8c.4-1.5 1.1-2.8 1.9-3.9ZM4.3 14a8 8 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4H4.3Zm.8 2h3a15.7 15.7 0 0 0 1.4 3.9A8 8 0 0 1 5.1 16Zm3-8h-3a8 8 0 0 1 4.4-3.9C8 5.3 7.6 6.6 8.1 8ZM12 19.9c-.8-1.1-1.5-2.4-1.9-3.9h3.8c-.4 1.5-1.1 2.8-1.9 3.9ZM14.3 14H9.7a14.6 14.6 0 0 1 0-4h4.6a14.6 14.6 0 0 1 0 4Zm.2 5.9c.6-1.2 1.1-2.5 1.4-3.9h3a8 8 0 0 1-4.4 3.9ZM16.3 14a16.5 16.5 0 0 0 0-4h3.4a8 8 0 0 1 0 4h-3.4Z"/></svg></a><a href="https://github.com/smsnobin77" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a><a href="https://x.com/smsnobin77" target="_blank" rel="noopener" title="X (@smsnobin77)" aria-label="X (@smsnobin77)"><svg viewBox="0 0 24 24"><path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.8 3h6.4l4.4 5.9L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a><a href="https://www.linkedin.com/in/smsnobin77" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.1c.5-.95 1.8-1.95 3.7-1.95 4 0 4.7 2.6 4.7 6v5.45h-4v-4.8c0-1.15 0-2.6-1.6-2.6s-1.85 1.25-1.85 2.5v4.9h-4v-11Z"/></svg></a><a href="https://scholar.google.com/citations?user=7gRgh7QAAAAJ" target="_blank" rel="noopener" title="Google Scholar" aria-label="Google Scholar"><svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3Zm-6 10.2V17c0 1.7 2.7 4 6 4s6-2.3 6-4v-3.8l-6 3.3-6-3.3Z"/></svg></a></nav></div>
-<p class="contrib">Know a workshop that is missing? <a href="https://github.com/smsnobin77/iclr27-workshops" target="_blank" rel="noopener">Add it on GitHub</a>.</p>
-<p class="contrib">Find it useful? <a href="https://github.com/smsnobin77/iclr27-workshops" target="_blank" rel="noopener">⭐ Star the repo on GitHub</a>.</p>
-<p class="contrib">Deadlines are from each workshop's website and OpenReview and may change. Source index: <a href="https://openreview.net/group?id=ICLR.cc/2027/Workshop" target="_blank" rel="noopener">OpenReview ↗</a></p></footer>
-</main>
+</header>
+
+<div class="bar">
+ <div class="wrap">
+  <input id="q" type="search" placeholder="Search by abbreviation or title" aria-label="Search by abbreviation or title" autocomplete="off">
+  <div class="chips" id="chips"></div>
+ </div>
+</div>
+
+<main class="wrap" id="list" aria-live="polite"></main>
+
+<footer>
+ <div class="credit"><span>Compiled by <b>Nobin Sarwar</b></span><nav class="me" aria-label="Nobin Sarwar online"><a href="https://smsnobin77.github.io/" target="_blank" rel="noopener" title="Website" aria-label="Website"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3a15.7 15.7 0 0 0-1.4-3.9A8 8 0 0 1 18.9 8ZM12 4.1c.8 1.1 1.5 2.4 1.9 3.9h-3.8c.4-1.5 1.1-2.8 1.9-3.9ZM4.3 14a8 8 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4H4.3Zm.8 2h3a15.7 15.7 0 0 0 1.4 3.9A8 8 0 0 1 5.1 16Zm3-8h-3a8 8 0 0 1 4.4-3.9C8 5.3 7.6 6.6 8.1 8ZM12 19.9c-.8-1.1-1.5-2.4-1.9-3.9h3.8c-.4 1.5-1.1 2.8-1.9 3.9ZM14.3 14H9.7a14.6 14.6 0 0 1 0-4h4.6a14.6 14.6 0 0 1 0 4Zm.2 5.9c.6-1.2 1.1-2.5 1.4-3.9h3a8 8 0 0 1-4.4 3.9ZM16.3 14a16.5 16.5 0 0 0 0-4h3.4a8 8 0 0 1 0 4h-3.4Z"/></svg></a><a href="https://github.com/smsnobin77" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a><a href="https://x.com/smsnobin77" target="_blank" rel="noopener" title="X (@smsnobin77)" aria-label="X (@smsnobin77)"><svg viewBox="0 0 24 24"><path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.8 3h6.4l4.4 5.9L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></svg></a><a href="https://www.linkedin.com/in/smsnobin77" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.1c.5-.95 1.8-1.95 3.7-1.95 4 0 4.7 2.6 4.7 6v5.45h-4v-4.8c0-1.15 0-2.6-1.6-2.6s-1.85 1.25-1.85 2.5v4.9h-4v-11Z"/></svg></a><a href="https://scholar.google.com/citations?user=7gRgh7QAAAAJ" target="_blank" rel="noopener" title="Google Scholar" aria-label="Google Scholar"><svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3Zm-6 10.2V17c0 1.7 2.7 4 6 4s6-2.3 6-4v-3.8l-6 3.3-6-3.3Z"/></svg></a></nav></div>
+ <p class="contrib">Know a workshop that is missing? <a href="https://github.com/smsnobin77/iclr27-workshops" target="_blank" rel="noopener">Add it on GitHub</a>.</p>
+ <p class="contrib">Find it useful? <a href="https://github.com/smsnobin77/iclr27-workshops" target="_blank" rel="noopener">⭐ Star the repo on GitHub</a>.</p>
+ <p class="contrib">Deadlines are AoE, from each workshop's website and <a href="https://openreview.net/group?id=ICLR.cc/2027/Workshop" target="_blank" rel="noopener">OpenReview</a>. Last checked Dec 23, 2026.</p>
+</footer>
+
 <script>
 {
 const W=[
-["","Agentic AI in Finance","https://sites.google.com/view/iclr2027-agentic-finance/home","Feb 1, 2027"],
-["AIF","AI Forgetting: The Intentional and Unintentional Sides of Knowledge Evolution","https://ai-forgetting.github.io","Feb 1, 2027"],
-["AIWILD","Agents in the Wild: Safety, Security, and Beyond","https://agentwild-workshop.github.io/iclr2027/","Feb 1, 2027"],
-["APAI","Agentic Physical AI","https://agentic-physical-ai.github.io/","Feb 1, 2027"],
-["ASBS","AI Safety Beyond the Screen: Perception, Reasoning, and Action in the Physical World","https://www.asbs-workshop.org/","Feb 1, 2027"],
-["BAG","Barbarians at the Gate: AI for System Design and Autonomous Optimization","https://bauplanlabs.github.io/BAG-workshop/","Feb 1, 2027"],
-["BEAM","Mind, Body and Soul: Biomedical Brain Science Meets AI and Embodied Intelligence","https://beam-workshop.github.io/beam-workshop-2027/","Feb 1, 2027"],
-["","Beyond the Judge: Evaluating Long-Horizon and Agentic AI Systems","https://beyond-the-judge.github.io/iclr2027/","Feb 1, 2027"],
-["CAO","Catch, Adapt, and Operate: Reliability under Drift for AI after Deployment","https://cao-ws.github.io","Feb 1, 2027"],
-["CogInterp","Interpreting Cognition in Deep Learning Models","https://coginterp.github.io/iclr2027/","Feb 1, 2027"],
-["CWR","Compositionality Without Rigidity","https://sites.google.com/view/cwr-iclr-2027/","Feb 1, 2027"],
-["EconEvals","Economic Evaluations","https://economicevals.ai","Feb 1, 2027"],
-["F3ML","Formulations for the Future: Machine Learning Theory in the Age of LLMs","https://formulationsforthefuture.github.io/","Feb 1, 2027"],
-["GenDisc","Principles of Generative Discovery in the Sciences","https://gendisc-workshop.github.io/","Feb 1, 2027"],
-["Goldilocks","Goldilocks Workshop","https://goldilocks-workshop.github.io/","Feb 1, 2027"],
+["","Agentic AI in Finance","https://sites.google.com/view/iclr2027-agentic-finance/home","2027-02-01"],
+["AIF","AI Forgetting: The Intentional and Unintentional Sides of Knowledge Evolution","https://ai-forgetting.github.io","2027-02-01"],
+["AIWILD","Agents in the Wild: Safety, Security, and Beyond","https://agentwild-workshop.github.io/iclr2027/","2027-02-01"],
+["APAI","Agentic Physical AI","https://agentic-physical-ai.github.io/","2027-02-01"],
+["ASBS","AI Safety Beyond the Screen: Perception, Reasoning, and Action in the Physical World","https://www.asbs-workshop.org/","2027-02-01"],
+["BAG","Barbarians at the Gate: AI for System Design and Autonomous Optimization","https://bauplanlabs.github.io/BAG-workshop/","2027-02-01"],
+["BEAM","Mind, Body and Soul: Biomedical Brain Science Meets AI and Embodied Intelligence","https://beam-workshop.github.io/beam-workshop-2027/","2027-02-01"],
+["","Beyond the Judge: Evaluating Long-Horizon and Agentic AI Systems","https://beyond-the-judge.github.io/iclr2027/","2027-02-01"],
+["CAO","Catch, Adapt, and Operate: Reliability under Drift for AI after Deployment","https://cao-ws.github.io","2027-02-01"],
+["CogInterp","Interpreting Cognition in Deep Learning Models","https://coginterp.github.io/iclr2027/","2027-02-01"],
+["CWR","Compositionality Without Rigidity","https://sites.google.com/view/cwr-iclr-2027/","2027-02-01"],
+["EconEvals","Economic Evaluations","https://economicevals.ai","2027-02-01"],
+["F3ML","Formulations for the Future: Machine Learning Theory in the Age of LLMs","https://formulationsforthefuture.github.io/","2027-02-01"],
+["GenDisc","Principles of Generative Discovery in the Sciences","https://gendisc-workshop.github.io/","2027-02-01"],
+["Goldilocks","Goldilocks Workshop","https://goldilocks-workshop.github.io/","2027-02-01"],
 ["GUC","Generation Under Constraints","https://openreview.net/group?id=ICLR.cc/2027/Workshop/GUC",""],
-["HAI","How Agents Investigate: Evaluating Inquiry, Evidence, and Reasoning under Deception","https://how-agents-investigate.github.io/","Jan 22, 2027"],
-["ML4RS","Machine Learning for Remote Sensing (Main, Tiny and Tutorial Tracks)","https://ml-for-rs.github.io/iclr2027/","Feb 1, 2027"],
+["HAI","How Agents Investigate: Evaluating Inquiry, Evidence, and Reasoning under Deception","https://how-agents-investigate.github.io/","2027-01-22"],
+["ML4RS","Machine Learning for Remote Sensing (Main, Tiny and Tutorial Tracks)","https://ml-for-rs.github.io/iclr2027/","2027-02-01"],
 ["RLE","Reinforcement Learning Environments and Graders for Long-Horizon Tasks","https://rle-workshop.github.io",""],
-["SafeVoiceAgents","Safety, Alignment, and Privacy When AI Listens and Speaks","https://safevoiceagents.com/iclr-2027","Jan 25, 2027"],
-["SpaVLE","Space in Vision, Language, and Embodied AI","https://spavle-iclr-2027.github.io/","Jan 25, 2027"],
-["TACoS","Trusting AI Co-Scientists in Experimental Life Sciences","https://tacos-workshop.github.io/","Jan 27, 2027"]
+["SafeVoiceAgents","Safety, Alignment, and Privacy When AI Listens and Speaks","https://safevoiceagents.com/iclr-2027","2027-01-25"],
+["SpaVLE","Space in Vision, Language, and Embodied AI","https://spavle-iclr-2027.github.io/","2027-01-25"],
+["TACoS","Trusting AI Co-Scientists in Experimental Life Sciences","https://tacos-workshop.github.io/","2027-01-27"]
 ];
-const G=["Jan 22, 2027","Jan 25, 2027","Jan 27, 2027","Feb 1, 2027",""];
-const e=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fmt=d=>{if(!d)return 'TBA';const [y,m,dd]=d.split('-');return `${M[m-1]} ${+dd}, ${y}`};
+const short=d=>{if(!d)return ['T','B','A'];const [,m,dd]=d.split('-');return [M[m-1].toUpperCase(),String(+dd).padStart(2,'0')]};
+// AoE end of day = next day 11:59 UTC
+const end=d=>Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10),23,59)+12*3600e3;
+const status=d=>{if(!d)return ['Not announced','tba'];const ms=end(d)-Date.now();if(ms<0)return ['Closed','closed'];const days=Math.ceil(ms/864e5);return [days<=1?'Due today':days+' days left',''];};
+const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const G=[...new Set(W.map(w=>w[3]))].sort((a,b)=>!a?1:!b?-1:a.localeCompare(b));
 const key=w=>(w[0]||w[1]).toLowerCase();
-const box=([a,t,u,d])=>`<a class="ws" href="${e(u)}" target="_blank" rel="noopener"><div class="ab">${e(a||t)}</div>${a?`<div class="ti">${e(t)}</div>`:''}<div class="ft">${d?`<span class="dl">Deadline: ${e(d)}</span>`:'<span class="dl tba">Deadline: TBA</span>'}<span class="open">Open ↗</span></div></a>`;
-const q=document.getElementById('q'),L=document.getElementById('list'),C=document.getElementById('c');
+let sel='';
+const q=document.getElementById('q'),L=document.getElementById('list');
+
+document.getElementById('rows').innerHTML=G.map(g=>{const ws=W.filter(w=>w[3]===g);const [st,c]=status(g);
+ const names=ws.slice(0,3).map(w=>w[0]||w[1].split(':')[0]).join(', ')+(ws.length>3?` +${ws.length-3} more`:'');
+ return `<button class="brow" type="button" data-g="${g}" aria-pressed="false"><span class="flaps mono" aria-hidden="true">${short(g).map(x=>`<span class="flap">${x}</span>`).join('')}</span><span><b>${fmt(g)}</b><small>${e(names)}</small></span><span class="st ${c}">${st}</span><span class="n">${ws.length}</span></button>`}).join('');
+document.getElementById('total').textContent=W.length;
+
+document.getElementById('chips').innerHTML=`<button class="chip" data-g="" aria-pressed="true">All</button>`+G.map(g=>`<button class="chip" data-g="${g}" aria-pressed="false">${g?fmt(g).replace(', 2027',''):'TBA'}</button>`).join('')+`<span class="count" id="count"></span>`;
+
+function pick(g){sel=g;document.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.g===g&&(b.classList.contains('chip')||g!==''))));draw();}
+document.addEventListener('click',ev=>{const b=ev.target.closest('.brow,.chip');if(!b)return;const g=b.dataset.g;
+ if(b.classList.contains('brow')){pick(sel===g?'':g);document.querySelector('.bar').scrollIntoView({behavior:'smooth'});}else pick(g);});
+
 function draw(){
  const s=q.value.trim().toLowerCase();
- const f=W.filter(w=>!s||(w[0]+' '+w[1]).toLowerCase().includes(s));
- C.innerHTML=`Showing <b>${f.length}</b> of <b>${W.length}</b> workshops`;
- const html=G.map(g=>{const ws=f.filter(w=>w[3]===g).sort((x,y)=>key(x).localeCompare(key(y))); if(!ws.length)return '';
-  return `<section><p class="tag">${g?'Submission deadline':'Not announced'}</p><h2>${g||'TBA'}</h2><p class="n">${ws.length} workshop${ws.length>1?'s':''}</p><div class="grid">${ws.map(box).join('')}</div></section>`}).join('');
+ const f=W.filter(w=>(!s||(w[0]+' '+w[1]).toLowerCase().includes(s))&&(!sel||w[3]===sel));
+ document.getElementById('count').textContent=`${f.length} workshop${f.length===1?'':'s'}`;
+ const html=G.map(g=>{const ws=f.filter(w=>w[3]===g).sort((x,y)=>key(x).localeCompare(key(y)));if(!ws.length)return '';const [st]=status(g);
+  return `<section><div class="gh"><h2>${fmt(g)}</h2><span class="d">${g?st:''}</span><span class="c">${ws.length} workshop${ws.length>1?'s':''}</span></div><div class="grid">${ws.map(([a,t,u,d])=>`<a class="ws" href="${e(u)}" target="_blank" rel="noopener"><div class="ab">${e(a||t)}</div>${a?`<div class="ti">${e(t)}</div>`:''}<div class="ft">${d?`<span class="dl">Deadline: ${fmt(d)}</span>`:'<span class="dl tba">Deadline: TBA</span>'}<span class="open">Open ↗</span></div></a>`).join('')}</div></section>`}).join('');
  L.innerHTML=html||'<p class="none">No workshops match your search.</p>';
 }
 q.addEventListener('input',draw);
 draw();
+
+const link='https://smsnobin77.github.io/iclr27-workshops/';
+const n=W.length;
+document.getElementById('share').href='https://x.com/intent/post?text='+encodeURIComponent(`ICLR 2027 workshops and submission deadlines: ${n} in one list.`)+'&url='+encodeURIComponent(link);
+document.getElementById('share-li').href='https://www.linkedin.com/feed/?shareActive=true&text='+encodeURIComponent(`ICLR 2027 workshops in one place: ${n} workshops with submission deadlines.\n\nSearch by name, see what is due first, and open each workshop site. The list is open source, so you can add a missing workshop on GitHub.\n\n${link}`);
 }
 </script>
 </body>
